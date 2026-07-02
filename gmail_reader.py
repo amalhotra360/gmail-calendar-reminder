@@ -37,9 +37,13 @@ def read_emails_with_deadlines(service):
                 data = part['body']['data']
                 text = base64.urlsafe_b64decode(data).decode()
 
-        match = re.search(r"deadline.*?(\d{1,2}/\d{1,2}/\d{4})", text, re.IGNORECASE)
+        match = re.search(
+            r"(deadline|due date|due).*?(\d{1,2}/\d{1,2}/\d{4})",
+            text,
+            re.IGNORECASE
+        )
         if match:
-            deadline = match.group(1)
+            deadline = match.group(2)
             deadline_items.append((subject, deadline, sender))
 
     return deadline_items
